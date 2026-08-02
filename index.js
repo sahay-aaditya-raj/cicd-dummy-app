@@ -1,11 +1,11 @@
 const express = require("express");
 const app = express();
 
-
+const PORT = process.env.PORT || 3000;
 
 app.get("/", (req, res) => {
     res.json({
-        message: "Hello from my CI/CD deployment",
+        message: `Hello from my CI/CD deployment, PORT: ${PORT}`,
     });
 });
 
@@ -13,7 +13,7 @@ app.get("/health", (req, res) => {
     res.status(200).json({ status: "healthy" });
 });
 
-const PORT = process.env.PORT || 3000;
+
 
 if (require.main === module) {
     app.listen(PORT, () => {
